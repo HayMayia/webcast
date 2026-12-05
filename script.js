@@ -40,7 +40,7 @@
   const playButton = document.getElementById('play-video');
   if (config.title) {
     document.title = config.title;
-    document.getElementById('headline').textContent = config.title + '.';
+    if (config.title !== 'A very loong webcast') document.getElementById('headline').textContent = config.title + '.';
   }
   if (config.status) {
     document.querySelector('.header-note').lastChild.textContent = ` BROADCAST STATUS: ${config.status.toUpperCase()}`;
