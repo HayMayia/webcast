@@ -11,3 +11,5 @@ html[data-shape=rounded] .video-card,html[data-shape=rounded] .info-card,html[da
 html[data-density=compact] .intro{min-height:0;padding-top:40px;padding-bottom:40px}html[data-density=compact] .watch-section{padding-top:50px;padding-bottom:50px}html[data-density=compact] .closing{padding-top:30px;padding-bottom:30px}
 html[data-font=classic]{--heading:Georgia,serif;--body:Georgia,serif}html[data-font=mono]{--heading:monospace;--body:monospace}
 @media(max-width:760px){.broadcast-grid{grid-template-columns:minmax(0,1fr)}.settings-panel{top:70px;max-height:calc(100vh - 86px)}}
+
+.fullscreen-button{position:absolute;z-index:2;right:18px;top:18px;border:1px solid #ffffff80;border-radius:4px;padding:10px 14px;background:#111b;color:#fff;font-size:12px;font-weight:700}.fullscreen-button:hover{background:#111e}.fullscreen-message{position:absolute;z-index:2;top:64px;right:18px;color:#fff;background:#111d;font-size:12px}.fullscreen-message:empty{display:none}.video-cover:fullscreen{width:100vw;height:100vh;background:#0a0b09}.video-cover:fullscreen img{object-fit:contain}.video-cover:fullscreen .cover-caption{bottom:28px}

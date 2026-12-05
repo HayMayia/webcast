@@ -32,5 +32,23 @@
   }
   document.getElementById('reset-settings').addEventListener('click', () => { Object.assign(preferences, defaults); apply(); });
   media.addEventListener('change', apply);
+  const cover = document.querySelector('.video-cover');
+  const fullscreenButton = document.getElementById('fullscreen-button');
+  const fullscreenMessage = document.getElementById('fullscreen-message');
+  fullscreenButton.addEventListener('click', async () => {
+    try {
+      if (document.fullscreenElement === cover) await document.exitFullscreen();
+      else if (cover.requestFullscreen) await cover.requestFullscreen();
+      else throw new Error('Fullscreen unavailable');
+      fullscreenMessage.textContent = '';
+    } catch (_) {
+      fullscreenMessage.textContent = 'Full screen is not available in this browser.';
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    const active = document.fullscreenElement === cover;
+    fullscreenButton.setAttribute('aria-pressed', String(active));
+    fullscreenButton.textContent = active ? '⛶  Exit full screen' : '⛶  Full screen';
+  });
   apply();
 })();
