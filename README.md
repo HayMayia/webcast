@@ -8,8 +8,8 @@ GitHub Pages publishes the site directly from a repository branch, at `https://h
 
 ## Customize
 
-- Edit `config.js` to change the YouTube video ID and title. Set `isPlaceholder` to `false` when the real webcast is ready.
+- The broadcast area currently shows a cover image only. The actual webcast source can be added when it is ready.
 - Edit `index.html` for text and `style.css` for layout, colors, and typography.
-- Visitors can choose dark, light, or system appearance and an accent color. Their choices are stored locally in their browser.
+- Visitors can choose their appearance, accent color, text size, shape, layout, and typeface. Their choices are stored locally in their browser.
 
 The original Google Sites page exposed the title and unconfirmed status, but its embedded content was not accessible as page text during migration. If there is additional content in those embeds, it will need to be supplied separately to preserve it.
