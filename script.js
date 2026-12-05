@@ -8,9 +8,11 @@
     size: ['small', 'normal', 'large'],
     shape: ['square', 'rounded'],
     density: ['comfortable', 'compact'],
-    font: ['modern', 'classic', 'mono']
+    font: ['modern', 'classic', 'mono'],
+    player: ['standard', 'wide'],
+    fit: ['cover', 'contain']
   };
-  const defaults = { theme: 'dark', accent: 'lime', size: 'normal', shape: 'square', density: 'comfortable', font: 'modern' };
+  const defaults = { theme: 'dark', accent: 'lime', size: 'normal', shape: 'square', density: 'comfortable', font: 'modern', player: 'standard', fit: 'cover' };
   let saved = {};
   try { saved = JSON.parse(localStorage.getItem('webcast-preferences') || '{}') || {}; } catch (_) {}
   const preferences = { ...defaults };
@@ -32,13 +34,46 @@
   }
   document.getElementById('reset-settings').addEventListener('click', () => { Object.assign(preferences, defaults); apply(); });
   media.addEventListener('change', apply);
+  const config = window.WEBCAST_CONFIG || {};
   const cover = document.querySelector('.video-cover');
+  const frame = document.getElementById('broadcast-frame');
+  const playButton = document.getElementById('play-video');
+  if (config.title) {
+    document.title = config.title;
+    document.getElementById('headline').textContent = config.title + '.';
+  }
+  if (config.status) {
+    document.querySelector('.header-note').lastChild.textContent = ` BROADCAST STATUS: ${config.status.toUpperCase()}`;
+    document.querySelector('.status-badge').lastChild.textContent = ` ${config.status.toUpperCase()}`;
+  }
+  if (config.description) document.querySelector('.info-content p').textContent = config.description;
+  const image = cover.querySelector('img');
+  if (config.coverImage) image.src = config.coverImage;
+  if (config.coverAlt) image.alt = config.coverAlt;
+  if (typeof config.videoUrl === 'string' && config.videoUrl.trim()) {
+    playButton.disabled = false;
+    document.getElementById('broadcast-label').textContent = 'Ready to play';
+    playButton.addEventListener('click', async () => {
+      const video = document.createElement('video');
+      video.className = 'broadcast-video';
+      video.src = config.videoUrl;
+      video.controls = true;
+      video.playsInline = true;
+      video.setAttribute('aria-label', 'Webcast video');
+      cover.hidden = true;
+      frame.prepend(video);
+      try { await video.play(); } catch (_) { video.focus(); }
+    }, { once: true });
+  } else {
+    playButton.title = 'The broadcast is not available yet';
+  }
   const fullscreenButton = document.getElementById('fullscreen-button');
   const fullscreenMessage = document.getElementById('fullscreen-message');
+  frame.append(fullscreenButton, fullscreenMessage);
   fullscreenButton.addEventListener('click', async () => {
     try {
-      if (document.fullscreenElement === cover) await document.exitFullscreen();
-      else if (cover.requestFullscreen) await cover.requestFullscreen();
+      if (document.fullscreenElement === frame) await document.exitFullscreen();
+      else if (frame.requestFullscreen) await frame.requestFullscreen();
       else throw new Error('Fullscreen unavailable');
       fullscreenMessage.textContent = '';
     } catch (_) {
@@ -46,7 +81,7 @@
     }
   });
   document.addEventListener('fullscreenchange', () => {
-    const active = document.fullscreenElement === cover;
+    const active = document.fullscreenElement === frame;
     fullscreenButton.setAttribute('aria-pressed', String(active));
     fullscreenButton.textContent = active ? '⛶  Exit full screen' : '⛶  Full screen';
   });

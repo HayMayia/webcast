@@ -8,8 +8,8 @@ GitHub Pages publishes the site directly from a repository branch, at `https://h
 
 ## Customize
 
-- The broadcast area currently shows a cover image only. The actual webcast source can be added when it is ready.
+- Edit `config.js` to set the title, status, description, cover image and alt text, and a direct browser-playable video URL (such as MP4 or WebM). Leave the URL empty until the broadcast is ready. GitHub Pages does not provide a live streaming server.
 - Edit `index.html` for text and `style.css` for layout, colors, and typography.
-- Visitors can choose their appearance, accent color, text size, shape, layout, and typeface. Their choices are stored locally in their browser.
+- Visitors can choose their appearance, accent color, text size, shape, layout, typeface, player size, and cover image fit. Their choices are stored locally in their browser.
 
 The original Google Sites page exposed the title and unconfirmed status, but its embedded content was not accessible as page text during migration. If there is additional content in those embeds, it will need to be supplied separately to preserve it.
