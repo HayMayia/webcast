@@ -25,8 +25,14 @@
   media.addEventListener('change', apply);
   const config = window.WEBCAST_CONFIG;
   if (config && /^[a-zA-Z0-9_-]{11}$/.test(config.youtubeVideoId)) {
-    document.getElementById('video').src = `https://www.youtube-nocookie.com/embed/${config.youtubeVideoId}?rel=0`;
-    document.getElementById('video').title = `Webcast video: ${config.videoTitle}`;
+    document.getElementById('play-video').addEventListener('click', event => {
+      const iframe = document.createElement('iframe');
+      iframe.src = `https://www.youtube-nocookie.com/embed/${config.youtubeVideoId}?rel=0&autoplay=1`;
+      iframe.title = `Webcast video: ${config.videoTitle}`;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      event.currentTarget.replaceWith(iframe);
+    });
     document.getElementById('youtube-link').href = `https://www.youtube.com/watch?v=${config.youtubeVideoId}`;
     const title = document.querySelector('.video-bottom strong');
     title.textContent = config.videoTitle;
