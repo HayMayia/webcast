@@ -7,5 +7,7 @@ window.WEBCAST_CONFIG = {
   description: 'This is just a preview. The webcast itself has not started yet.',
   coverImage: 'assets/broadcast-cover.jpg',
   coverAlt: 'A quiet, warmly lit broadcast studio',
-  videoUrl: ''
+  videoUrl: '',
+  // Temporary placeholder; clear this when using a direct video URL.
+  youtubeVideoId: 'dQw4w9WgXcQ'
 };

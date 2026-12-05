@@ -50,19 +50,28 @@
   const image = cover.querySelector('img');
   if (config.coverImage) image.src = config.coverImage;
   if (config.coverAlt) image.alt = config.coverAlt;
-  if (typeof config.videoUrl === 'string' && config.videoUrl.trim()) {
+  const directUrl = typeof config.videoUrl === 'string' ? config.videoUrl.trim() : '';
+  const placeholderId = typeof config.youtubeVideoId === 'string' && /^[\w-]{11}$/.test(config.youtubeVideoId) ? config.youtubeVideoId : '';
+  if (directUrl || placeholderId) {
     playButton.disabled = false;
     document.getElementById('broadcast-label').textContent = 'Ready to play';
     playButton.addEventListener('click', async () => {
-      const video = document.createElement('video');
+      const video = document.createElement(directUrl ? 'video' : 'iframe');
       video.className = 'broadcast-video';
-      video.src = config.videoUrl;
-      video.controls = true;
-      video.playsInline = true;
-      video.setAttribute('aria-label', 'Webcast video');
+      if (directUrl) {
+        video.src = directUrl;
+        video.controls = true;
+        video.playsInline = true;
+        video.setAttribute('aria-label', 'Webcast video');
+      } else {
+        video.src = `https://www.youtube-nocookie.com/embed/${placeholderId}?autoplay=1&rel=0`;
+        video.title = 'Placeholder video';
+        video.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+        video.allowFullscreen = true;
+      }
       cover.hidden = true;
       frame.prepend(video);
-      try { await video.play(); } catch (_) { video.focus(); }
+      if (directUrl) { try { await video.play(); } catch (_) { video.focus(); } }
     }, { once: true });
   } else {
     playButton.title = 'The broadcast is not available yet';

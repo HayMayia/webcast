@@ -8,7 +8,7 @@ GitHub Pages publishes the site directly from a repository branch, at `https://h
 
 ## Customize
 
-- Edit `config.js` to set the title, status, description, cover image and alt text, and a direct browser-playable video URL (such as MP4 or WebM). Leave the URL empty until the broadcast is ready. GitHub Pages does not provide a live streaming server.
+- Edit `config.js` to set the title, status, description, cover image and alt text, and a direct browser-playable video URL (such as MP4 or WebM). The temporary placeholder uses the video ID in `youtubeVideoId`; set a direct video URL when the broadcast is ready (it takes precedence). GitHub Pages does not provide a live streaming server.
 - Edit `index.html` for text and `style.css` for layout, colors, and typography.
 - Visitors can choose their appearance, accent color, text size, shape, layout, typeface, player size, and cover image fit. Their choices are stored locally in their browser.
 
