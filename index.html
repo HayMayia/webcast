@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-accent="lime">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111310">
+  <meta name="description" content="A very loong webcast. Tune in when the broadcast is confirmed.">
+  <title>A very loong webcast</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="config.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="#top" aria-label="Webcast home"><span class="brand-mark"><span></span><span></span><span></span><span></span></span><span>LOONG<span class="brand-light">WEBCAST</span><small>AN INTERNET BROADCAST</small></span></a>
+    <div class="header-actions"><span class="header-note"><span class="status-dot"></span> BROADCAST STATUS: UNCONFIRMED</span><button class="settings-trigger" id="settings-trigger" aria-expanded="false" aria-controls="settings-panel" type="button"><span aria-hidden="true">✳</span> Customize</button></div>
+  </header>
+  <main id="top" class="wrap">
+    <section class="intro" aria-labelledby="headline">
+      <div class="intro-copy"><div class="eyebrow"><span class="eyebrow-line"></span> SOMETHING WORTH STAYING FOR <span class="eyebrow-index">/ 001</span></div><h1 id="headline">A very <em>loong</em><br>webcast<span class="accent">.</span></h1><p class="intro-text">A little corner of the internet for a very long broadcast. Get comfortable, settle in, and stay tuned.</p><a class="jump-link" href="#watch">GO TO THE BROADCAST <span aria-hidden="true">↘</span></a></div>
+      <div class="intro-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="art-center"><span class="art-play">▶</span></div><span class="art-label label-top">TRANSMITTING<br>GOOD VIBES</span><span class="art-label label-bottom">EST. FOR<br>THE LONG RUN ↗</span><span class="art-cross">✳</span></div>
+    </section>
+    <div class="ticker" aria-hidden="true"><div>STAY A WHILE <span>✳</span> A VERY LOONG WEBCAST <span>✳</span> GOOD THINGS TAKE TIME <span>✳</span> STAY A WHILE <span>✳</span> A VERY LOONG WEBCAST <span>✳</span> GOOD THINGS TAKE TIME <span>✳</span></div></div>
+    <section class="watch-section" id="watch"><div class="section-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> THE MAIN EVENT <span class="eyebrow-index">/ 002</span></div><h2>You're in the right place<span class="accent">.</span></h2></div><p>ONE SCREEN. ONE VERY<br>LOONG WEBCAST.</p></div>
+      <div class="broadcast-grid"><div class="video-card"><div class="video-top"><span><span class="status-dot"></span> THE BROADCAST</span><span>01 / 01 &nbsp; ↗</span></div><div class="video-frame"><iframe id="video" title="Webcast placeholder video: Never Gonna Give You Up" src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ?rel=0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe></div><div class="video-bottom"><span>NOW SHOWING</span><strong>Never Gonna Give You Up <span>— placeholder video</span></strong><a id="youtube-link" href="https://www.youtube.com/watch?v=dQw4w9WgXcQ" target="_blank" rel="noopener noreferrer">WATCH ON YOUTUBE ↗</a></div></div>
+      <aside class="info-card"><div class="info-top"><span>THE DETAILS</span><span>✳</span></div><div class="info-content"><div class="status-badge"><span class="status-dot"></span> NOT CONFIRMED</div><h3>Good things<br>take time<span class="accent">.</span></h3><p>The webcast is not confirmed yet. For now, enjoy a little something while we get things ready.</p></div><div class="info-footer"><span>THE WAIT WILL BE<br>WORTH IT.</span><span class="smiley">☺</span></div></aside></div>
+    </section>
+    <section class="closing"><span class="closing-star">✳</span><div><span class="eyebrow">UNTIL THEN</span><h2>See you on the other side<span class="accent">.</span></h2></div><a href="#top" class="back-top" aria-label="Back to top">↑</a></section>
+  </main>
+  <footer class="wrap footer"><a class="footer-brand" href="#top">LOONG<span>WEBCAST</span><span class="accent">.</span></a><span>MADE FOR THE LONG RUN</span><span>2026 &nbsp; / &nbsp; ALL GOOD THINGS TAKE TIME</span></footer>
+  <div class="settings-panel" id="settings-panel" hidden><div class="settings-head"><div><span class="eyebrow">MAKE IT YOURS</span><h2>Customize</h2></div><button id="close-settings" class="close-settings" type="button" aria-label="Close customization">×</button></div><p>Set the mood. Your choices are saved on this device.</p><fieldset><legend>APPEARANCE</legend><div class="theme-options"><button type="button" data-set-theme="dark">☾ &nbsp; Dark</button><button type="button" data-set-theme="light">☼ &nbsp; Light</button><button type="button" data-set-theme="system">◐ &nbsp; System</button></div></fieldset><fieldset><legend>ACCENT COLOR</legend><div class="color-options"><button type="button" data-set-accent="lime" aria-label="Lime accent" title="Lime"></button><button type="button" data-set-accent="blue" aria-label="Blue accent" title="Blue"></button><button type="button" data-set-accent="pink" aria-label="Pink accent" title="Pink"></button><button type="button" data-set-accent="orange" aria-label="Orange accent" title="Orange"></button><button type="button" data-set-accent="purple" aria-label="Purple accent" title="Purple"></button></div></fieldset><button id="reset-settings" class="reset-settings" type="button">Reset to defaults ↺</button></div>
+</body></html>
